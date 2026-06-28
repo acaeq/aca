@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <div class="auth-page">
     <div class="auth-card">
       <h2>📝 用户注册</h2>
@@ -42,19 +42,27 @@ const error = ref('')
 const success = ref('')
 
 async function handleRegister() {
-  error.value = ''
-  success.value = ''
+  error.value = ""
+  success.value = ""
+  if (!form.username.trim() || !form.password.trim()) {
+    error.value = "用户名和密码不能为空"
+    return
+  }
+  if (form.password.length < 6) {
+    error.value = "密码至少需要6个字符"
+    return
+  }
   loading.value = true
   try {
     await userStore.doRegister({
-      username: form.username,
+      username: form.username.trim(),
       password: form.password,
-      email: form.email
+      email: form.email.trim()
     })
-    success.value = '注册成功！正在跳转到登录页...'
-    setTimeout(() => router.push('/login'), 1500)
+    success.value = "注册成功！正在跳转到登录页..."
+    setTimeout(() => router.push("/login"), 1500)
   } catch (e) {
-    error.value = e.message
+    error.value = e.message || "注册失败，请重试"
   } finally {
     loading.value = false
   }
