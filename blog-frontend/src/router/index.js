@@ -1,4 +1,4 @@
-﻿import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHistory } from 'vue-router'
 
 const routes = [
   {
@@ -54,6 +54,10 @@ const routes = [
     name: 'AdminReview',
     component: () => import('../views/AdminReview.vue'),
     meta: { title: '审核管理', requiresAuth: true, requiresAdmin: true }
+  },
+{
+    path: '/:pathMatch(.*)*',
+    redirect: '/'
   }
 ]
 
@@ -66,6 +70,12 @@ const router = createRouter({
 router.beforeEach((to, from, next) => {
   const token = localStorage.getItem('token')
   const user = JSON.parse(localStorage.getItem('user') || '{}')
+
+  // 已登录用户访问登录/注册页时跳回首页
+  if (token && (to.name === 'Login' || to.name === 'Register')) {
+    next({ name: 'Home' })
+    return
+  }
 
   if (to.meta.requiresAuth && !token) {
     next({ name: 'Login', query: { redirect: to.fullPath } })
