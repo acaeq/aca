@@ -1,0 +1,26 @@
+﻿spring:
+  application:
+    name: 个人博客系统
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/blog_db?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&createDatabaseIfNotExist=true
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+
+server:
+  port: 8080
+
+# 应用安全配置
+app:
+  jwt-secret: blog-system-secret-key-2026-blog-personal-project
+  jwt-expiration: 86400000

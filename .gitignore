@@ -1,0 +1,24 @@
+﻿# Maven
+blog-backend/target/
+!blog-backend/.mvn/wrapper/maven-wrapper.jar
+*.jar
+*.war
+
+# Node.js
+blog-frontend/node_modules/
+blog-frontend/dist/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.ipr
+
+# OS
+.DS_Store
+Thumbs.db
+*.log
+
+# Env
+.env
+.env.local
