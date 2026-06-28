@@ -1,4 +1,4 @@
-﻿package com.blog.repository;
+package com.blog.repository;
 
 import com.blog.model.User;
 import org.springframework.data.jpa.repository.JpaRepository;

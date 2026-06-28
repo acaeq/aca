@@ -1,7 +1,8 @@
-﻿package com.blog.model;
+package com.blog.model;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 /**
  * 文章实体 - 核心业务对象
@@ -9,6 +10,7 @@ import java.time.LocalDateTime;
  */
 @Entity
 @Table(name = "articles")
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class Article {
 
     @Id

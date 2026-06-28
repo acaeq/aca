@@ -1,13 +1,16 @@
-﻿package com.blog.model;
+package com.blog.model;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 /**
  * 用户实体
  */
 @Entity
 @Table(name = "users")
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class User {
 
     @Id
@@ -20,6 +23,7 @@ public class User {
 
     /** 密码（加密存储） */
     @Column(nullable = false)
+    @JsonIgnore
     private String password;
 
     /** 邮箱 */

@@ -1,4 +1,4 @@
-﻿package com.blog.model;
+package com.blog.model;
 
 /**
  * 文章状态枚举

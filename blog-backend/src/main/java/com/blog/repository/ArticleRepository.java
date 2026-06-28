@@ -1,4 +1,4 @@
-﻿package com.blog.repository;
+package com.blog.repository;
 
 import com.blog.model.Article;
 import com.blog.model.ArticleStatus;

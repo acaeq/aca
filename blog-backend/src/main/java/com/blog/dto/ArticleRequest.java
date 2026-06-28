@@ -1,4 +1,4 @@
-﻿package com.blog.dto;
+package com.blog.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;

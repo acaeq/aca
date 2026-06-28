@@ -1,4 +1,4 @@
-﻿package com.blog.config;
+package com.blog.config;
 
 import com.blog.model.Article;
 import com.blog.model.ArticleStatus;

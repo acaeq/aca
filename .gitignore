@@ -22,3 +22,9 @@ Thumbs.db
 # Env
 .env
 .env.local
+
+# Maven settings
+blog-backend/settings.xml
+blog-backend/start.bat
+frontend lock files
+pnpm-lock.yaml

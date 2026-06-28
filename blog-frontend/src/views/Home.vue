@@ -1,10 +1,9 @@
-﻿<template>
+<template>
   <div class="home">
     <div class="hero">
       <h1>📝 个人博客系统</h1>
       <p>基于 Spring Boot + Vue.js 的个人博客平台</p>
-      <p class="hero-sub">完整的文章生命周期管理：草稿 → 待审核 → 已发布 → 已归档</p>
-    </div>
+          </div>
 
     <div class="section-header">
       <h2>📚 最新文章</h2>
